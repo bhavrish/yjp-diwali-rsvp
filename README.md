@@ -38,9 +38,6 @@ npx wrangler secret put ADMIN_PASSWORD   # type your password when prompted
 npm run deploy
 ```
 
-## Migrations
-- `migrations/001_edit_hash.sql`: adds edit links to an existing database (already applied to the live DB).
-
 ## Operate
 - Change the password: `npx wrangler secret put ADMIN_PASSWORD`. This also signs everyone out.
 - Wipe all RSVPs: `npx wrangler d1 execute yjp-rsvp --remote --command "DELETE FROM rsvps"`
