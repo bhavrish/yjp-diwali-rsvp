@@ -1,0 +1,19 @@
+name = "diwali-rsvp"
+main = "src/worker.js"
+compatibility_date = "2026-05-01"
+workers_dev = true
+preview_urls = false
+
+# The Worker runs first on every request so it can add security headers
+# and gate /api/admin/* before anything is served.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yjp-rsvp"
+database_id = "YOUR_D1_DATABASE_ID"   # from `npx wrangler d1 create yjp-rsvp`
+
+# Secret (never in this file): ADMIN_PASSWORD — set with `npx wrangler secret put ADMIN_PASSWORD`

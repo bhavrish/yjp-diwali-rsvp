@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Organizers · YJP Diwali Mixer</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/admin.js" defer></script>
+</head>
+<body>
+<main id="loginView" hidden>
+  <header class="hero">
+    <p class="eyebrow">Organizers</p>
+    <h1>YJP Diwali Mixer</h1>
+  </header>
+  <section class="card">
+    <form id="login">
+      <div class="field">
+        <label for="password">Organizer password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" id="loginBtn">Sign in</button>
+      <div id="loginMsg" class="msg err" role="alert" hidden></div>
+    </form>
+  </section>
+</main>
+
+<main id="dashView" class="wide" hidden>
+  <div class="toolbar">
+    <div>
+      <p class="eyebrow">Organizer view</p>
+      <h1 class="flush">RSVPs</h1>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/api/admin/rsvps.csv" download>Download CSV</a>
+      <button type="button" class="secondary" id="refresh">Refresh</button>
+      <button type="button" class="secondary" id="logout">Sign out</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Dietary needs</th><th>Party</th><th>Updated</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="hint" id="empty" hidden>No RSVPs yet.</p>
+</main>
+</body>
+</html>

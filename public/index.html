@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSVP · YJP Diwali Mixer · Chicago</title>
+<meta name="description" content="RSVP for the YJP Diwali Mixer in Chicago on November 6.">
+<link rel="stylesheet" href="/style.css">
+<script src="/rsvp.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="diyas" aria-hidden="true"><span class="diya"></span><span class="diya"></span><span class="diya"></span></div>
+    <p class="eyebrow">You're invited</p>
+    <h1>YJP Diwali Mixer</h1>
+    <p class="when">Chicago · November 6</p>
+  </header>
+
+  <section class="card" id="formCard">
+    <form id="rsvp" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <p class="hint">One RSVP per email. To change or cancel later, use the private edit link you get after submitting.</p>
+      </div>
+      <fieldset>
+        <legend>Dietary needs</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="diets" value="jain"> Jain</label>
+          <label class="chip"><input type="checkbox" name="diets" value="vegetarian"> Vegetarian</label>
+          <label class="chip"><input type="checkbox" name="diets" value="vegan"> Vegan</label>
+          <label class="chip"><input type="checkbox" name="diets" value="none"> No restrictions</label>
+        </div>
+        <p class="hint">Pick all that apply.</p>
+      </fieldset>
+      <div class="field">
+        <label for="guests">Party size (including you)</label>
+        <select id="guests" name="guests">
+          <option value="1">Just me</option>
+          <option value="2">2 — me +1</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" id="submitBtn">Count me in</button>
+      <div id="msg" class="msg" role="alert" hidden></div>
+    </form>
+  </section>
+
+  <section class="card thanks" id="thanks" hidden>
+    <h2>Shubh Deepavali — you're on the list! 🪔</h2>
+    <p id="thanksText">See you in Chicago on November 6.</p>
+    <div class="linkbox">
+      <p class="hint"><b>Save this private link</b> to edit or cancel your RSVP later. Anyone with it can change your RSVP, so don't share it.</p>
+      <input id="editLink" type="text" readonly aria-label="Your private edit link">
+      <div class="actions">
+        <button type="button" id="copyLink">Copy link</button>
+        <a class="btn secondary-btn" id="openLink" href="/edit">Edit now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Your details are only visible to the event organizers. <a href="/admin">Organizers</a></footer>
+</main>
+</body>
+</html>

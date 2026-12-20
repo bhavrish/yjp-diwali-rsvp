@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Edit your RSVP · YJP Diwali Mixer</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/edit.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="diyas" aria-hidden="true"><span class="diya"></span><span class="diya"></span><span class="diya"></span></div>
+    <p class="eyebrow">Your RSVP</p>
+    <h1>YJP Diwali Mixer</h1>
+    <p class="when">Chicago · November 6</p>
+  </header>
+
+  <section class="card" id="loading"><p class="flush">Loading your RSVP…</p></section>
+
+  <section class="card" id="invalid" hidden>
+    <p id="invalidText" class="flush">This edit link isn't valid. The RSVP may have been cancelled.</p>
+    <p><a href="/">RSVP again</a></p>
+  </section>
+
+  <section class="card" id="formCard" hidden>
+    <form id="edit" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" readonly>
+        <p class="hint">Email can't be changed. To use a different one, cancel and RSVP again.</p>
+      </div>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+      </div>
+      <fieldset>
+        <legend>Dietary needs</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="diets" value="jain"> Jain</label>
+          <label class="chip"><input type="checkbox" name="diets" value="vegetarian"> Vegetarian</label>
+          <label class="chip"><input type="checkbox" name="diets" value="vegan"> Vegan</label>
+          <label class="chip"><input type="checkbox" name="diets" value="none"> No restrictions</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="guests">Party size (including you)</label>
+        <select id="guests" name="guests">
+          <option value="1">Just me</option><option value="2">2 — me +1</option>
+          <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button type="submit" id="saveBtn">Save changes</button>
+        <button type="button" class="danger" id="cancelBtn">Cancel my RSVP</button>
+      </div>
+      <div id="msg" class="msg" role="alert" hidden></div>
+    </form>
+  </section>
+
+  <section class="card thanks" id="cancelled" hidden>
+    <h2>Your RSVP has been cancelled</h2>
+    <p>We'll miss you! Changed your mind? <a href="/">RSVP again</a>.</p>
+  </section>
+
+  <footer><a href="/">Back to the invitation</a></footer>
+</main>
+</body>
+</html>

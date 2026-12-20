@@ -1,0 +1,13 @@
+{
+  "name": "yjp-diwali-rsvp",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8787",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute yjp-rsvp --local --file=schema.sql",
+    "db:init:remote": "wrangler d1 execute yjp-rsvp --remote --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.86.0"
+  }
+}
